@@ -1,0 +1,2092 @@
+/* ============================================================
+   BLEACH — THOUSAND-YEAR BLOOD WAR (TYBW) CSS THEME
+   千年血戦篇  ·  Seireitei Design System
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   GOOGLE FONTS — add to your <head>
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+   ------------------------------------------------------------ */
+
+/* ============================================================
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   ============================================================ */
+:root {
+  /* --- Backgrounds / Surfaces --- */
+  --tybw-void: #0a0a0f; /* deepest bg — page canvas          */
+  --tybw-abyss: #0e0e16; /* primary surface                   */
+  --tybw-shadow: #13131e; /* elevated surface                  */
+  --tybw-dark: #1a1a28; /* raised card / panel               */
+  --tybw-slate: #22223a; /* overlay / drawer                  */
+  --tybw-mist: #2e2e50; /* hover fill                        */
+  --tybw-ash: #3a3a5c; /* active fill                       */
+
+  /* --- Crimson / Blood Palette (Primary Accent) --- */
+  --tybw-blood: #8b0000; /* deep blood — darkest accent       */
+  --tybw-crimson: #c0002a; /* primary brand red                 */
+  --tybw-scarlet: #e8003a; /* bright accent / hover             */
+  --tybw-ember: #ff1744; /* danger / critical / glow text     */
+  --tybw-rose-glow: rgba(200, 0, 42, 0.15); /* tint bg            */
+  --tybw-blood-glow: rgba(139, 0, 0, 0.25); /* deep tint          */
+
+  /* --- Text Colors --- */
+  --tybw-white: #e8ecf5; /* primary text                      */
+  --tybw-pure: #f5f7ff; /* heading / contrast text           */
+  --tybw-pale: #d0d4e0; /* body text                         */
+  --tybw-silver: #b8bcc8; /* secondary text                    */
+  --tybw-spirit: #607896; /* muted / placeholder text          */
+
+  /* --- Gold / Prestige Palette (Captain-level) --- */
+  --tybw-gold: #c8a840; /* gold accent                       */
+  --tybw-pale-gold: #e8cc70; /* light gold / hover                */
+  --tybw-antique: #8a6e20; /* dark gold                         */
+
+  /* --- Ice / Spirit Palette (Zanpakuto / reiatsu) --- */
+  --tybw-ice: #8ab8d8; /* cool spirit blue                  */
+  --tybw-reiatsu: rgba(100, 140, 200, 0.12); /* reiatsu aura bg  */
+
+  /* --- Borders --- */
+  --tybw-border: rgba(180, 184, 210, 0.12); /* default hairline */
+  --tybw-border-strong: rgba(180, 184, 210, 0.25); /* emphasized       */
+  --tybw-border-accent: rgba(192, 0, 42, 0.5); /* crimson border   */
+  --tybw-border-gold: rgba(200, 168, 64, 0.4); /* gold border      */
+  --tybw-border-ice: rgba(96, 120, 150, 0.35); /* ice border       */
+
+  /* --- Radius --- */
+  --tybw-radius-sm: 3px;
+  --tybw-radius: 6px;
+  --tybw-radius-lg: 10px;
+  --tybw-radius-pill: 999px;
+
+  /* --- Typography --- */
+  --font-display: "Cinzel Decorative", "Georgia", serif;
+  --font-heading: "Cinzel", "Georgia", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* --- Transitions --- */
+  --tybw-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --tybw-dur-fast: 120ms;
+  --tybw-dur-base: 200ms;
+  --tybw-dur-slow: 350ms;
+}
+
+/* ============================================================
+   2. GLOBAL RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body,
+.tybw-root {
+  min-height: 100vh;
+  color: var(--tybw-pale);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+  background: linear-gradient(160deg, #0a0008 0%, #0e0a04 25%, #12050a 55%, #070710 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 30% 40%,
+      rgba(139, 0, 0, 0.28) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 75% 70%,
+      rgba(20, 10, 30, 0.9) 0%,
+      transparent 60%
+    );
+  animation: ambientGlowShift 45s linear infinite;
+  pointer-events: none;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes ambientGlowShift {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.tybw-root {
+  width: 100%;
+}
+
+::selection {
+  background: rgba(192, 0, 42, 0.35);
+  color: var(--tybw-white);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--tybw-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--tybw-slate);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tybw-mist);
+}
+
+/* ============================================================
+   3. TYPOGRAPHY
+   ============================================================ */
+
+/* Display — Cinzel Decorative, very title-level */
+.tybw-display {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--tybw-pure);
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+/* Headings */
+h1,
+.tybw-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--tybw-white);
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+
+h2,
+.tybw-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(15px, 2.5vw, 22px);
+  font-weight: 600;
+  color: var(--tybw-white);
+  letter-spacing: 0.07em;
+  line-height: 1.35;
+}
+
+h3,
+.tybw-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(13px, 2vw, 17px);
+  font-weight: 600;
+  color: var(--tybw-white);
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+h4,
+.tybw-h4 {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tybw-silver);
+  letter-spacing: 0.08em;
+}
+
+/* Subheading accent — red, uppercase serif */
+.tybw-subheading {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--tybw-crimson);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Body */
+p,
+.tybw-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--tybw-pale);
+  line-height: 1.7;
+}
+
+/* Caption / muted */
+.tybw-caption {
+  font-size: 11px;
+  color: var(--tybw-spirit);
+  letter-spacing: 0.05em;
+}
+
+/* Labels — gold uppercase */
+.tybw-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--tybw-gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+
+/* Section label — muted serif uppercase */
+.tybw-section-label {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--tybw-spirit);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 0.5px solid var(--tybw-border);
+}
+
+/* Inline code */
+code,
+.tybw-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--tybw-shadow);
+  color: var(--tybw-ice);
+  padding: 1px 6px;
+  border-radius: var(--tybw-radius-sm);
+  border: 0.5px solid var(--tybw-border-strong);
+}
+
+/* ============================================================
+   4. LAYOUT UTILITIES
+   ============================================================ */
+.tybw-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.tybw-divider {
+  height: 0.5px;
+  background: var(--tybw-border);
+  margin: 2rem 0;
+}
+
+.tybw-divider-accent {
+  height: 0.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tybw-blood),
+    transparent
+  );
+  margin: 2rem 0;
+}
+
+.tybw-divider-gold {
+  height: 0.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tybw-antique),
+    transparent
+  );
+  margin: 2rem 0;
+}
+
+/* Decorative rule with center dot */
+.tybw-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.5rem 0;
+}
+.tybw-rule::before,
+.tybw-rule::after {
+  content: "";
+  flex: 1;
+  height: 0.5px;
+  background: var(--tybw-border);
+}
+.tybw-rule-text {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--tybw-spirit);
+  text-transform: uppercase;
+  padding: 0 4px;
+}
+
+/* ============================================================
+   5. SURFACES & CARDS
+   ============================================================ */
+
+/* Base card */
+.tybw-card {
+  background: var(--tybw-abyss);
+  border: 0.5px solid var(--tybw-border);
+  border-radius: var(--tybw-radius-lg);
+  padding: 1.25rem 1.5rem;
+  transition: border-color var(--tybw-dur-base) var(--tybw-ease);
+}
+
+.tybw-card:hover {
+  border-color: var(--tybw-border-strong);
+}
+
+/* Raised card */
+.tybw-card-raised {
+  background: var(--tybw-shadow);
+  border-color: var(--tybw-border-strong);
+}
+
+/* Crimson-accented card */
+.tybw-card-accent {
+  background: linear-gradient(135deg, var(--tybw-abyss) 70%, #1a0808 100%);
+  border-color: var(--tybw-border-accent);
+}
+
+.tybw-card-accent:hover {
+  border-color: var(--tybw-crimson);
+}
+
+/* Gold-accented card */
+.tybw-card-gold {
+  background: linear-gradient(135deg, var(--tybw-abyss) 70%, #141008 100%);
+  border-color: var(--tybw-border-gold);
+}
+
+/* Panel (sidebar / drawer surface) */
+.tybw-panel {
+  background: var(--tybw-shadow);
+  border-right: 0.5px solid var(--tybw-border-strong);
+}
+
+/* Hero banner with crimson underglow */
+.tybw-hero {
+  background: linear-gradient(
+    135deg,
+    #0e0e16 0%,
+    #13131e 45%,
+    #1a0808 75%,
+    #0e0408 100%
+  );
+  border: 0.5px solid var(--tybw-border-accent);
+  border-radius: var(--tybw-radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.tybw-card {
+  position: relative;
+  isolation: isolate;
+  max-width: 360px;
+  margin: 0 auto;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 22, 0.98),
+    rgba(16, 16, 24, 0.96)
+  );
+  border: 0.5px solid var(--tybw-border-accent);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.18s ease-out,
+    box-shadow 0.35s ease;
+}
+
+.tybw-card:hover {
+  transform: translateY(-8px);
+}
+
+.tybw-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 20%,
+    rgba(255, 255, 255, 0.08),
+    transparent 45%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tybw-card-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+}
+
+.tybw-card-image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  height: 360px;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+.tybw-card-image:hover {
+  transform: scale(1.05) translateY(-4px);
+  filter: brightness(1.08) contrast(1.05);
+}
+
+.tybw-card-body {
+  padding: 1.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.tybw-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tybw-img-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(255, 255, 255, 0.18),
+      transparent 16%
+    ),
+    radial-gradient(
+      circle at 75% 30%,
+      rgba(249, 28, 111, 0.16),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 40% 80%,
+      rgba(33, 213, 234, 0.12),
+      transparent 22%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  animation: overlayPulse 6s ease-in-out infinite alternate;
+}
+
+.tybw-card-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(32, 205, 239, 0.15),
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 80% 60%,
+      rgba(245, 94, 187, 0.12),
+      transparent 18%
+    );
+}
+
+.tybw-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 45%,
+    rgba(255, 255, 255, 0.04)
+  );
+  mix-blend-mode: soft-light;
+}
+
+.tybw-card:hover .tybw-img-overlay {
+  opacity: 0.95;
+}
+
+.tybw-shine::before {
+  content: "";
+  position: absolute;
+  width: 45%;
+  height: 220%;
+  top: -60%;
+  left: -70%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: rotate(25deg);
+}
+
+.tybw-shine::after {
+  content: "";
+  position: absolute;
+  width: 160%;
+  height: 120%;
+  top: -15%;
+  left: -15%;
+  background:
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(255, 255, 255, 0.12),
+      transparent 18%
+    ),
+    radial-gradient(circle at 80% 35%, rgba(249, 28, 111, 0.1), transparent 18%);
+  transform: rotate(14deg);
+}
+
+.tybw-card:hover .tybw-shine::before {
+  animation: shineSweep 0.9s ease;
+}
+
+@keyframes shineSweep {
+  from {
+    left: -70%;
+  }
+  to {
+    left: 150%;
+  }
+}
+
+@keyframes overlayPulse {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.86;
+    transform: scale(1.006);
+  }
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+}
+
+.tybw-reiatsu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(61, 196, 222, 0.22),
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(245, 94, 187, 0.18),
+      transparent 18%
+    );
+  animation: reiatsuGlow 5s ease-in-out infinite alternate;
+}
+
+.tybw-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 26px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(0, 162, 200, 0.9),
+    transparent 20%,
+    rgba(249, 28, 111, 0.9),
+    transparent 60%,
+    rgba(31, 227, 231, 0.85)
+  );
+  background-size: 250% 250%;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0) border-box;
+  mask-composite: exclude;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0) border-box;
+  -webkit-mask-composite: xor;
+  animation:
+    borderFlow 6s linear infinite,
+    borderPulse 10s ease-in-out infinite;
+}
+
+@keyframes reiatsuGlow {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+}
+
+@keyframes borderFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes borderPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.01);
+  }
+}
+
+.tybw-badge-group {
+  justify-content: center;
+}
+
+.tybw-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tybw-button-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tybw-card .tybw-h2 {
+  font-size: clamp(22px, 4vw, 28px);
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.tybw-card .tybw-section-label {
+  letter-spacing: 0.35em;
+  margin-bottom: 0.9rem;
+}
+
+.tybw-btn {
+  min-height: 48px;
+  width: 100%;
+}
+
+.tybw-btn-primary {
+  box-shadow: 0 0 0 1px rgba(232, 0, 58, 0.12) inset;
+}
+
+.tybw-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 105%,
+    rgba(139, 0, 0, 0.2) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.tybw-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--tybw-crimson),
+    transparent
+  );
+}
+
+/* Stat card (compact metric tile) */
+.tybw-stat-card {
+  background: var(--tybw-abyss);
+  border: 0.5px solid var(--tybw-border);
+  border-radius: var(--tybw-radius);
+  padding: 0.75rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.tybw-stat-card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 163, 196, 0.6),
+    rgba(230, 0, 103, 0.6)
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tybw-card:hover .tybw-stat-card::before {
+  transform: scaleX(1);
+}
+
+.tybw-stat-card:nth-child(1)::before {
+  animation: statFill1 1s ease-out 0.2s forwards;
+}
+
+.tybw-stat-card:nth-child(2)::before {
+  animation: statFill2 1s ease-out 0.4s forwards;
+}
+
+.tybw-stat-card:nth-child(3)::before {
+  animation: statFill3 1s ease-out 0.6s forwards;
+}
+
+@keyframes statFill1 {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0.85);
+  }
+}
+
+@keyframes statFill2 {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0.75);
+  }
+}
+
+@keyframes statFill3 {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0.8);
+  }
+}
+
+.tybw-stat-label {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--tybw-spirit);
+  margin-bottom: 4px;
+}
+
+.tybw-stat-value {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--tybw-white);
+  line-height: 1;
+}
+
+.tybw-stat-value.--crimson {
+  color: var(--tybw-ember);
+}
+.tybw-stat-value.--gold {
+  color: var(--tybw-pale-gold);
+}
+.tybw-stat-value.--ice {
+  color: var(--tybw-ice);
+}
+
+/* Character Information Panel */
+.tybw-info-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 30, 42, 0.8),
+    rgba(20, 20, 32, 0.8)
+  );
+  border: 0.5px solid var(--tybw-border-accent);
+  border-radius: var(--tybw-radius);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.5s ease,
+    padding 0.5s ease;
+}
+
+.tybw-card:hover .tybw-info-panel {
+  max-height: 300px;
+  opacity: 1;
+  padding: 1rem;
+}
+
+.tybw-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 0.5px solid rgba(192, 0, 42, 0.15);
+}
+
+.tybw-info-item:last-child {
+  border-bottom: none;
+}
+
+.tybw-info-label {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--tybw-spirit);
+  margin: 0;
+}
+
+.tybw-info-value {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--tybw-white);
+  margin: 0;
+  text-align: right;
+}
+
+/* Card Flip Button */
+.tybw-flip-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 163, 196, 0.15);
+  border: 0.5px solid rgba(0, 163, 196, 0.4);
+  border-radius: 50%;
+  color: var(--tybw-ice);
+  cursor: pointer;
+  z-index: 20;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+  font-size: 14px;
+}
+
+.tybw-flip-btn:hover {
+  background: rgba(0, 163, 196, 0.25);
+  transform: scale(1.1);
+}
+
+.tybw-flip-btn:active {
+  transform: scale(0.95);
+}
+
+/* Theme Switcher Button */
+.tybw-theme-btn {
+  position: absolute;
+  top: 1rem;
+  right: 4.5rem;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(200, 168, 64, 0.15);
+  border: 0.5px solid rgba(200, 168, 64, 0.4);
+  border-radius: 50%;
+  color: var(--tybw-gold);
+  cursor: pointer;
+  z-index: 20;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+  font-size: 14px;
+}
+
+.tybw-theme-btn:hover {
+  background: rgba(200, 168, 64, 0.25);
+  transform: scale(1.1) rotate(10deg);
+}
+
+.tybw-theme-btn:active {
+  transform: scale(0.95);
+}
+
+/* Theme Variations */
+:root[data-theme="soul-society"] {
+  --theme-accent: #00a3c4;
+  --theme-accent-light: #1fb3d5;
+  --theme-bg: linear-gradient(135deg, #0e0e16 70%, #1a0808 100%);
+}
+
+:root[data-theme="hueco-mundo"] {
+  --theme-accent: #ffd700;
+  --theme-accent-light: #fff44f;
+  --theme-bg: linear-gradient(135deg, #2a2420 70%, #3d2817 100%);
+}
+
+:root[data-theme="wandenreich"] {
+  --theme-accent: #e60067;
+  --theme-accent-light: #ff1493;
+  --theme-bg: linear-gradient(135deg, #1a1a28 70%, #2a1a2a 100%);
+}
+
+:root[data-theme="karakura-town"] {
+  --theme-accent: #ff8c42;
+  --theme-accent-light: #ffa366;
+  --theme-bg: linear-gradient(135deg, #1a1a16 70%, #2a1a10 100%);
+}
+
+/* Character Voice Quote */
+.tybw-quote-bubble {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  max-width: 280px;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 30, 45, 0.95),
+    rgba(20, 20, 35, 0.95)
+  );
+  border: 1px solid rgba(0, 163, 196, 0.5);
+  border-radius: 12px;
+  box-shadow:
+    0 8px 32px rgba(0, 163, 196, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+  animation: quoteSlideIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  pointer-events: auto;
+}
+
+.tybw-quote-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  right: 20px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 0 solid transparent;
+  border-top: 8px solid rgba(30, 30, 45, 0.95);
+}
+
+.tybw-quote-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--tybw-white);
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+.tybw-quote-author {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  color: var(--tybw-spirit);
+  letter-spacing: 0.1em;
+  margin-top: 0.6rem;
+  text-transform: uppercase;
+}
+
+@keyframes quoteSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(50px) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes quoteSlideOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(50px) translateY(20px);
+  }
+}
+
+.tybw-quote-bubble.--removing {
+  animation: quoteSlideOut 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Card Front (default) */
+.tybw-card-media,
+.tybw-card-body {
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.tybw-card.--flipped .tybw-card-media,
+.tybw-card.--flipped .tybw-card-body {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Card Back */
+.tybw-card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+  background: linear-gradient(180deg, #0e000f, #09000a);
+  z-index: 5;
+  overflow: hidden;
+}
+
+.tybw-card.--flipped .tybw-card-back {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Card back background images - upper and lower sections */
+.tybw-card-back::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: url("images/unohana 3rd.jpg") center/cover no-repeat;
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+}
+
+.tybw-card-back::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: url("images/unohana 2nd.jpg") center/cover no-repeat;
+  opacity: 0.32;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 65%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Inner content wrapper */
+.tybw-card-back-inner {
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+/* Back header section */
+.tybw-back-header {
+  text-align: center;
+  margin-bottom: 0.3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.tybw-back-header .tybw-h3 {
+  margin: 0.4rem 0 0;
+  color: var(--tybw-white);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 1.1em;
+}
+
+.tybw-alias {
+  color: var(--tybw-spirit);
+  font-size: 0.85em;
+  letter-spacing: 0.12em;
+}
+
+/* Dividers */
+.tybw-back-divider {
+  height: 0.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(192, 0, 42, 0.45),
+    transparent
+  );
+  margin: 0.85rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Body text */
+.tybw-card-back .tybw-body {
+  color: var(--tybw-pale);
+  line-height: 1.65;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Abilities section */
+.tybw-back-abilities {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.tybw-back-abilities .tybw-info-label {
+  color: var(--tybw-white);
+  font-size: 0.9em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Back tags */
+.tybw-back-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 0.4rem;
+  position: relative;
+  z-index: 2;
+  justify-content: center;
+}
+
+/* Caption/Quote */
+.tybw-card-back .tybw-caption {
+  color: var(--tybw-spirit);
+  letter-spacing: 0.05em;
+  font-size: 0.9em;
+  position: relative;
+  z-index: 2;
+}
+
+/* Eyebrow decorative element */
+.tybw-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--tybw-spirit);
+  font-size: 0.75em;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.tybw-eyebrow-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tybw-crimson), var(--tybw-spirit));
+  box-shadow: 0 0 8px rgba(192, 0, 42, 0.4);
+}
+
+/* ============================================================
+   6. BUTTONS
+   ============================================================ */
+.tybw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 8px 18px;
+  border-radius: var(--tybw-radius-sm);
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity var(--tybw-dur-fast) var(--tybw-ease),
+    transform var(--tybw-dur-fast) var(--tybw-ease),
+    background var(--tybw-dur-base) var(--tybw-ease);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.tybw-btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary — filled crimson */
+.tybw-btn-primary {
+  background: var(--tybw-crimson);
+  color: #fff;
+  border: 1px solid var(--tybw-scarlet);
+}
+.tybw-btn-primary:hover {
+  background: var(--tybw-scarlet);
+}
+
+/* Secondary — ghost with border */
+.tybw-btn-secondary {
+  background: transparent;
+  color: var(--tybw-pale);
+  border: 0.5px solid var(--tybw-border-strong);
+}
+.tybw-btn-secondary:hover {
+  background: var(--tybw-shadow);
+  border-color: var(--tybw-silver);
+}
+
+/* Ghost */
+.tybw-btn-ghost {
+  background: transparent;
+  color: var(--tybw-spirit);
+  border: 0.5px solid var(--tybw-border);
+}
+.tybw-btn-ghost:hover {
+  color: var(--tybw-pale);
+  background: var(--tybw-shadow);
+}
+
+/* Gold — captain-tier */
+.tybw-btn-gold {
+  background: transparent;
+  color: var(--tybw-gold);
+  border: 0.5px solid var(--tybw-border-gold);
+}
+.tybw-btn-gold:hover {
+  background: rgba(200, 168, 64, 0.1);
+  color: var(--tybw-pale-gold);
+}
+
+/* Danger */
+.tybw-btn-danger {
+  background: rgba(139, 0, 0, 0.2);
+  color: var(--tybw-ember);
+  border: 0.5px solid rgba(232, 0, 58, 0.3);
+}
+.tybw-btn-danger:hover {
+  background: rgba(192, 0, 42, 0.3);
+  border-color: var(--tybw-crimson);
+}
+
+/* Small variant */
+.tybw-btn.--sm {
+  font-size: 11px;
+  padding: 5px 12px;
+}
+
+/* Large variant */
+.tybw-btn.--lg {
+  font-size: 14px;
+  padding: 10px 24px;
+}
+
+/* Icon-only round button */
+.tybw-btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0.5px solid var(--tybw-border-strong);
+  background: transparent;
+  color: var(--tybw-silver);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--tybw-dur-base) var(--tybw-ease);
+}
+.tybw-btn-icon:hover {
+  background: var(--tybw-shadow);
+  color: var(--tybw-white);
+}
+
+/* ============================================================
+   7. BADGES & TAGS
+   ============================================================ */
+.tybw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tybw-badge-crimson {
+  background: rgba(192, 0, 42, 0.15);
+  color: var(--tybw-ember);
+  border: 0.5px solid rgba(192, 0, 42, 0.3);
+}
+.tybw-badge-gold {
+  background: rgba(200, 168, 64, 0.12);
+  color: var(--tybw-pale-gold);
+  border: 0.5px solid rgba(200, 168, 64, 0.25);
+}
+.tybw-badge-ice {
+  background: rgba(96, 120, 150, 0.15);
+  color: var(--tybw-ice);
+  border: 0.5px solid rgba(96, 120, 150, 0.3);
+}
+.tybw-badge-ghost {
+  background: rgba(180, 184, 210, 0.07);
+  color: var(--tybw-silver);
+  border: 0.5px solid var(--tybw-border);
+}
+.tybw-badge-void {
+  background: rgba(10, 10, 15, 0.6);
+  color: var(--tybw-spirit);
+  border: 0.5px solid var(--tybw-border);
+}
+.tybw-badge-pill {
+  border-radius: var(--tybw-radius-pill);
+  padding: 3px 12px;
+}
+
+/* ============================================================
+   8. FORM ELEMENTS
+   ============================================================ */
+
+/* Text inputs */
+.tybw-input,
+.tybw-textarea,
+.tybw-select {
+  background: var(--tybw-abyss);
+  border: 0.5px solid var(--tybw-border-strong);
+  border-radius: var(--tybw-radius-sm);
+  color: var(--tybw-white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 9px 12px;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--tybw-dur-base) var(--tybw-ease);
+  appearance: none;
+}
+
+.tybw-input::placeholder,
+.tybw-textarea::placeholder {
+  color: var(--tybw-spirit);
+}
+
+.tybw-input:hover,
+.tybw-textarea:hover,
+.tybw-select:hover {
+  border-color: var(--tybw-border-strong);
+}
+
+.tybw-input:focus,
+.tybw-textarea:focus,
+.tybw-select:focus {
+  border-color: var(--tybw-crimson);
+  box-shadow: 0 0 0 2px rgba(192, 0, 42, 0.12);
+}
+
+.tybw-input.--error {
+  border-color: var(--tybw-ember);
+}
+
+.tybw-textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+/* Form label */
+.tybw-form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--tybw-silver);
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+}
+
+/* Helper text */
+.tybw-form-hint {
+  font-size: 11px;
+  color: var(--tybw-spirit);
+  margin-top: 4px;
+}
+
+/* Checkbox */
+.tybw-checkbox {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 0.5px solid var(--tybw-border-strong);
+  border-radius: 2px;
+  background: var(--tybw-abyss);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: all var(--tybw-dur-base);
+}
+.tybw-checkbox:checked {
+  background: var(--tybw-crimson);
+  border-color: var(--tybw-scarlet);
+}
+.tybw-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%23fff' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center/10px no-repeat;
+}
+
+/* ============================================================
+   9. NAVIGATION
+   ============================================================ */
+.tybw-nav {
+  background: var(--tybw-shadow);
+  border-bottom: 0.5px solid var(--tybw-border-strong);
+  padding: 0.65rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tybw-nav-logo {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tybw-white);
+  letter-spacing: 0.1em;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.tybw-nav-logo span {
+  color: var(--tybw-crimson);
+}
+
+.tybw-nav-link {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  color: var(--tybw-spirit);
+  padding: 5px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    color var(--tybw-dur-base),
+    background var(--tybw-dur-base);
+}
+
+.tybw-nav-link:hover {
+  color: var(--tybw-pale);
+}
+
+.tybw-nav-link.--active {
+  color: var(--tybw-white);
+  background: rgba(192, 0, 42, 0.12);
+  border: 0.5px solid rgba(192, 0, 42, 0.25);
+}
+
+/* Sidebar */
+.tybw-sidebar {
+  width: 220px;
+  background: var(--tybw-shadow);
+  border-right: 0.5px solid var(--tybw-border);
+  height: 100vh;
+  padding: 1.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 0;
+}
+
+.tybw-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--tybw-spirit);
+  padding: 7px 10px;
+  border-radius: var(--tybw-radius-sm);
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: all var(--tybw-dur-base);
+  font-family: var(--font-body);
+  text-decoration: none;
+}
+
+.tybw-sidebar-item:hover {
+  color: var(--tybw-pale);
+  background: var(--tybw-slate);
+}
+
+.tybw-sidebar-item.--active {
+  color: var(--tybw-white);
+  background: rgba(192, 0, 42, 0.12);
+  border-left: 2px solid var(--tybw-crimson);
+  padding-left: 8px;
+}
+
+/* ============================================================
+   10. TABLE
+   ============================================================ */
+.tybw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-family: var(--font-body);
+}
+
+.tybw-table thead {
+  border-bottom: 0.5px solid var(--tybw-border-strong);
+}
+
+.tybw-table th {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tybw-spirit);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.tybw-table td {
+  color: var(--tybw-pale);
+  padding: 10px 12px;
+  border-bottom: 0.5px solid var(--tybw-border);
+}
+
+.tybw-table tbody tr:hover td {
+  background: var(--tybw-shadow);
+}
+
+.tybw-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================================================
+   11. UTILITY CLASSES
+   ============================================================ */
+
+/* Text colors */
+.tybw-text-primary {
+  color: var(--tybw-white);
+}
+.tybw-text-secondary {
+  color: var(--tybw-silver);
+}
+.tybw-text-muted {
+  color: var(--tybw-spirit);
+}
+.tybw-text-crimson {
+  color: var(--tybw-crimson);
+}
+.tybw-text-ember {
+  color: var(--tybw-ember);
+}
+.tybw-text-gold {
+  color: var(--tybw-gold);
+}
+.tybw-text-pale-gold {
+  color: var(--tybw-pale-gold);
+}
+.tybw-text-ice {
+  color: var(--tybw-ice);
+}
+
+/* Background colors */
+.tybw-bg-void {
+  background-color: var(--tybw-void);
+}
+.tybw-bg-abyss {
+  background-color: var(--tybw-abyss);
+}
+.tybw-bg-shadow {
+  background-color: var(--tybw-shadow);
+}
+.tybw-bg-dark {
+  background-color: var(--tybw-dark);
+}
+.tybw-bg-crimson {
+  background-color: rgba(192, 0, 42, 0.15);
+}
+.tybw-bg-gold {
+  background-color: rgba(200, 168, 64, 0.12);
+}
+
+/* Border utilities */
+.tybw-border {
+  border: 0.5px solid var(--tybw-border);
+}
+.tybw-border-strong {
+  border: 0.5px solid var(--tybw-border-strong);
+}
+.tybw-border-accent {
+  border: 0.5px solid var(--tybw-border-accent);
+}
+.tybw-border-gold {
+  border: 0.5px solid var(--tybw-border-gold);
+}
+
+/* Border-left accent strips */
+.tybw-strip-crimson {
+  border-left: 2px solid var(--tybw-crimson);
+  padding-left: 12px;
+}
+.tybw-strip-gold {
+  border-left: 2px solid var(--tybw-gold);
+  padding-left: 12px;
+}
+.tybw-strip-ice {
+  border-left: 2px solid var(--tybw-ice);
+  padding-left: 12px;
+}
+
+/* Border radius */
+.tybw-rounded-sm {
+  border-radius: var(--tybw-radius-sm);
+}
+.tybw-rounded {
+  border-radius: var(--tybw-radius);
+}
+.tybw-rounded-lg {
+  border-radius: var(--tybw-radius-lg);
+}
+.tybw-rounded-pill {
+  border-radius: var(--tybw-radius-pill);
+}
+
+/* Spacing helpers */
+.tybw-gap-xs {
+  gap: 4px;
+}
+.tybw-gap-sm {
+  gap: 8px;
+}
+.tybw-gap-md {
+  gap: 12px;
+}
+.tybw-gap-lg {
+  gap: 20px;
+}
+.tybw-gap-xl {
+  gap: 32px;
+}
+
+/* Flex shortcuts */
+.tybw-flex {
+  display: flex;
+}
+.tybw-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tybw-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Grid */
+.tybw-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.tybw-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.tybw-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.tybw-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+/* Avatar / Icon circle */
+.tybw-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(192, 0, 42, 0.15);
+  border: 0.5px solid var(--tybw-border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tybw-ember);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   12. RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .tybw-grid-2,
+  .tybw-grid-3,
+  .tybw-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .tybw-nav-link {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tybw-container {
+    padding: 0 1rem;
+  }
+  .tybw-hero {
+    padding: 2rem 1rem;
+  }
+}
+
+/* ============================================================
+   14. ACCESSIBILITY
+   ============================================================ */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tybw-card {
+    transform: none !important;
+  }
+
+  .tybw-quote-bubble,
+  .sparkle,
+  .shockwave,
+  .energy-streak,
+  .ripple,
+  .petal {
+    animation: none !important;
+  }
+}
+
+/* Enhanced focus indicators for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+.tybw-btn:focus-visible,
+.tybw-flip-btn:focus-visible,
+.tybw-theme-btn:focus-visible,
+.tybw-input:focus-visible,
+.tybw-textarea:focus-visible,
+.tybw-select:focus-visible {
+  outline: 2px solid var(--tybw-ice);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(96, 120, 150, 0.2);
+}
+
+/* Color contrast enhancement */
+.tybw-text-muted {
+  color: var(--tybw-silver);
+}
+
+.tybw-caption {
+  color: var(--tybw-silver);
+}
+
+/* Ensure buttons are keyboard accessible */
+.tybw-btn,
+.tybw-flip-btn,
+.tybw-theme-btn {
+  position: relative;
+}
+
+.tybw-btn:not(:disabled):not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  .tybw-card {
+    border-width: 1px;
+  }
+
+  .tybw-btn-primary {
+    color: #000;
+  }
+
+  .tybw-text-muted {
+    color: var(--tybw-pale);
+  }
+}
+
+/* ============================================================
+   13. PARTICLE & EFFECT ANIMATIONS
+   ============================================================ */
+
+/* Spiritual aura behind image */
+.tybw-image-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 60% 60% at 50% 40%,
+      rgba(0, 163, 196, 0.25),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 50% 50% at 40% 60%,
+      rgba(230, 0, 103, 0.2),
+      transparent 55%
+    );
+  filter: blur(8px);
+  animation: auraBreath 6s ease-in-out infinite;
+}
+
+@keyframes auraBreath {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(0.98);
+  }
+}
+
+/* Glass reflection following cursor */
+.tybw-glass-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 120px at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.15),
+    transparent 50%
+  );
+  mix-blend-mode: overlay;
+  filter: blur(4px);
+  transition: background 0.08s ease-out;
+}
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* Sakura petals */
+.petal {
+  position: absolute;
+  opacity: 0.65;
+  filter: drop-shadow(0 0 6px rgba(0, 163, 196, 0.6));
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+
+/* Sparkle effect - random glowing sparkles */
+.sparkle {
+  position: absolute;
+  background: radial-gradient(
+    circle,
+    rgba(0, 163, 196, 0.8),
+    rgba(230, 0, 103, 0.8)
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px rgba(0, 163, 196, 0.8),
+    0 0 24px rgba(230, 0, 103, 0.6);
+  animation: sparkleGlow 1.8s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkleGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Shockwave - expanding ring effect */
+.shockwave {
+  position: absolute;
+  border: 2px solid rgba(0, 163, 196, 0.8);
+  border-radius: 50%;
+  box-shadow:
+    0 0 20px rgba(0, 163, 196, 0.6),
+    inset 0 0 20px rgba(230, 0, 103, 0.4);
+  animation: shockwaveExpand 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Energy streak - glowing line sweep */
+.energy-streak {
+  position: absolute;
+  width: 300%;
+  height: 100%;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 163, 196, 0.6),
+    rgba(230, 0, 103, 0.4),
+    transparent
+  );
+  animation: streakSweep 0.8s ease-out forwards;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes streakSweep {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) skewX(-45deg);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) skewX(-45deg);
+  }
+}
+
+/* Button ripple effect */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+  animation: rippleExpand 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   END OF BLEACH TYBW THEME
+   千年血戦篇  ·  Wandenreich — Soul Society — Hueco Mundo
+   ============================================================ */
